@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalji Sobe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .detail-row {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #FF9800;
+        }
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+        .value {
+            color: #333;
+            margin-left: 10px;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #FF9800;
+            font-weight: bold;
+        }
+        .hotel-info {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/hotels">Hoteli</a>
+        <a href="/rooms">Sobe</a>
+    </div>
+
+    <h1>Detalji Sobe</h1>
+
+    <div class="card">
+        <div class="detail-row">
+            <span class="label">ID Sobe:</span>
+            <span class="value" th:text="${room.id}"></span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Broj Sobe:</span>
+            <span class="value" th:text="${room.brojSobe}"></span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Tip Sobe:</span>
+            <span class="value" th:text="${room.tipSobe}"></span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Cijena po noći:</span>
+            <span class="value" th:text="${room.cijena} + ' KM'"></span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Kapacitet:</span>
+            <span class="value" th:text="${room.kapacitet} + ' osoba'"></span>
+        </div>
+
+        <div class="hotel-info">
+            <h3>Informacije o Hotelu</h3>
+            <p><span class="label">Naziv:</span> <span th:text="${hotel.naziv}"></span></p>
+            <p><span class="label">Adresa:</span> <span th:text="${hotel.adresa}"></span></p>
+            <p><span class="label">Grad:</span> <span th:text="${hotel.grad}"></span></p>
+            <p><span class="label">Zvjezdice:</span> <span th:text="${hotel.brojZvjezdica} + ' ⭐'"></span></p>
+        </div>
+    </div>
+</body>
+</html>

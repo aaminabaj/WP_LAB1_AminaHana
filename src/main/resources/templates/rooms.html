@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Soba</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #2196F3;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #2196F3;
+            font-weight: bold;
+        }
+        .details-link {
+            color: #2196F3;
+            text-decoration: none;
+        }
+        .details-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="nav">
+    <a href="/hotels">Hoteli</a>
+    <a href="/rooms">Sobe</a>
+</div>
+
+<h1>Lista Soba</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Broj Sobe</th>
+        <th>Tip Sobe</th>
+        <th>Cijena (KM)</th>
+        <th>Kapacitet</th>
+        <th>Hotel</th>
+        <th>Akcija</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="room : ${rooms}">
+        <td th:text="${room.id}"></td>
+        <td th:text="${room.brojSobe}"></td>
+        <td th:text="${room.tipSobe}"></td>
+        <td th:text="${room.cijena}"></td>
+        <td th:text="${room.kapacitet} + ' osoba'"></td>
+        <td>
+                    <span th:each="hotel : ${hotels}"
+                          th:if="${hotel.id == room.hotelId}"
+                          th:text="${hotel.naziv}"></span>
+        </td>
+        <td>
+            <a th:href="@{/room/{id}(id=${room.id})}" class="details-link">Detalji</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
