@@ -48,3 +48,7 @@ Jednostavna Spring Boot MVC aplikacija za pregled hotela i soba. Aplikacija kori
 - Thymeleaf
 - Java 17
 - Maven
+- 
+<img width="1096" height="540" alt="Snimka zaslona 2025-10-29 144027" src="https://github.com/user-attachments/assets/0fe70ab1-fc3d-4725-bd74-6b6ce555a8f8" />
+<img width="1218" height="701" alt="Snimka zaslona 2025-10-29 144034" src="https://github.com/user-attachments/assets/06387b9c-886b-436f-ab91-19d3c1064fa7" />
+<img width="826" height="823" alt="Snimka zaslona 2025-10-29 144046" src="https://github.com/user-attachments/assets/76f76921-3242-4586-bda9-102f65df733c" />
