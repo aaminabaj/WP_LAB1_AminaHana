@@ -1,8 +1,8 @@
 # Hotel Booking Aplikacija
 
 ## Članovi tima
-- Student A
-- Student B
+- Amina Bajramović
+- Hana Grabus
 
 ## Opis aplikacije
 Jednostavna Spring Boot MVC aplikacija za pregled hotela i soba. Aplikacija koristi Thymeleaf za prikaz podataka i radi sa in-memory podacima bez baze podataka.
