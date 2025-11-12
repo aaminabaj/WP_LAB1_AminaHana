@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Hotela</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/hotels">Hoteli</a>
+        <a href="/rooms">Sobe</a>
+        <!-- Added Rezervacije link to navigation -->
+        <a href="/bookings">Rezervacije</a>
+    </div>
+
+    <h1>Lista Hotela</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Adresa</th>
+                <th>Grad</th>
+                <th>Broj Zvjezdica</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="hotel : ${hotels}">
+                <td th:text="${hotel.id}"></td>
+                <td th:text="${hotel.naziv}"></td>
+                <td th:text="${hotel.adresa}"></td>
+                <td th:text="${hotel.grad}"></td>
+                <td th:text="${hotel.brojZvjezdica} + ' ⭐'"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

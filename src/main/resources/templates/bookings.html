@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezervacije</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            padding: 5px 10px;
+        }
+        .nav a:hover {
+            background-color: #0056b3;
+            border-radius: 3px;
+        }
+        .add-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .add-button:hover {
+            background-color: #218838;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .actions a {
+            margin-right: 10px;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 3px;
+            color: white;
+        }
+        .edit {
+            background-color: #ffc107;
+        }
+        .delete {
+            background-color: #dc3545;
+        }
+        .edit:hover {
+            background-color: #e0a800;
+        }
+        .delete:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/hotels">Hoteli</a>
+        <a href="/rooms">Sobe</a>
+        <a href="/bookings">Rezervacije</a>
+    </div>
+
+    <h1>Lista Rezervacija</h1>
+    
+    <a href="/booking/new" class="add-button">+ Dodaj Novu Rezervaciju</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ime Gosta</th>
+                <th>Datum Početka</th>
+                <th>Datum Završetka</th>
+                <th>Broj Gostiju</th>
+                <th>Soba</th>
+                <th>Hotel</th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="booking : ${bookings}">
+                <td th:text="${booking.id}"></td>
+                <td th:text="${booking.imeGosta}"></td>
+                <td th:text="${booking.datumPocetka}"></td>
+                <td th:text="${booking.datumZavrsetka}"></td>
+                <td th:text="${booking.brojGostiju}"></td>
+                <td>
+                    <span th:each="room : ${rooms}" th:if="${room.id == booking.roomId}">
+                        <span th:text="${room.brojSobe}"></span>
+                    </span>
+                </td>
+                <td>
+                    <span th:each="room : ${rooms}" th:if="${room.id == booking.roomId}">
+                        <span th:each="hotel : ${hotels}" th:if="${hotel.id == room.hotelId}">
+                            <span th:text="${hotel.naziv}"></span>
+                        </span>
+                    </span>
+                </td>
+                <td class="actions">
+                    <a th:href="@{/booking/edit/{id}(id=${booking.id})}" class="edit">Izmijeni</a>
+                    <a th:href="@{/booking/delete/{id}(id=${booking.id})}" class="delete" 
+                       onclick="return confirm('Da li ste sigurni da želite obrisati ovu rezervaciju?')">Obriši</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

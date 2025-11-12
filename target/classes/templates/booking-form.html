@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Forma za Rezervaciju</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            padding: 5px 10px;
+        }
+        .nav a:hover {
+            background-color: #0056b3;
+            border-radius: 3px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .cancel-button {
+            background-color: #6c757d;
+        }
+        .cancel-button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/hotels">Hoteli</a>
+        <a href="/rooms">Sobe</a>
+        <a href="/bookings">Rezervacije</a>
+    </div>
+
+    <h1 th:text="${booking.id != null ? 'Izmijeni Rezervaciju' : 'Dodaj Novu Rezervaciju'}"></h1>
+    
+    <div class="form-container">
+        <form th:action="${booking.id != null ? '/booking/update/' + booking.id : '/booking/save'}" 
+              th:object="${booking}" method="post">
+            
+            <div class="form-group">
+                <label for="imeGosta">Ime Gosta:</label>
+                <input type="text" id="imeGosta" th:field="*{imeGosta}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="datumPocetka">Datum Početka:</label>
+                <input type="date" id="datumPocetka" th:field="*{datumPocetka}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="datumZavrsetka">Datum Završetka:</label>
+                <input type="date" id="datumZavrsetka" th:field="*{datumZavrsetka}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="brojGostiju">Broj Gostiju:</label>
+                <input type="number" id="brojGostiju" th:field="*{brojGostiju}" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="roomId">Izaberite Sobu:</label>
+                <select id="roomId" th:field="*{roomId}" required>
+                    <option value="">-- Izaberite Sobu --</option>
+                    <option th:each="room : ${rooms}" 
+                            th:value="${room.id}">
+                        <span th:text="${room.brojSobe}"></span> - 
+                        <span th:each="hotel : ${hotels}" th:if="${hotel.id == room.hotelId}">
+                            <span th:text="${hotel.naziv}"></span>
+                        </span>
+                        (<span th:text="${room.tipSobe}"></span>)
+                    </option>
+                </select>
+            </div>
+            
+            <button type="submit" th:text="${booking.id != null ? 'Ažuriraj' : 'Sačuvaj'}"></button>
+            <button type="button" class="cancel-button" onclick="window.location.href='/bookings'">Otkaži</button>
+        </form>
+    </div>
+</body>
+</html>
